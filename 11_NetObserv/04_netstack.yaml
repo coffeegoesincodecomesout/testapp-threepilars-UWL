@@ -16,6 +16,23 @@ spec:
   policyTypes:
     - Ingress
 ---
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: netobserv-plugin-console
+  namespace: netobserv
+spec:
+  podSelector:
+    matchLabels:
+      app: netobserv-plugin
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: openshift-console
+  policyTypes:
+    - Ingress
+---
 apiVersion: loki.grafana.com/v1
 kind: LokiStack
 metadata:

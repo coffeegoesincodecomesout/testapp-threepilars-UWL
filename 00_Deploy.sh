@@ -179,6 +179,7 @@ log "--- Phase 11: Deploy netobserv ---"
 oc_create -f 11_NetObserv/01_namespace.yaml 
 oc_create -f 11_NetObserv/02_objectclaim.yaml
 run_script "11_NetObserv/03_bucketsecret.sh"
+oc_create -f 11_NetObserv/06_rbac.yaml
 oc_create -f 11_NetObserv/04_netstack.yaml
 oc_create -f 11_NetObserv/05_alert.yaml
 
