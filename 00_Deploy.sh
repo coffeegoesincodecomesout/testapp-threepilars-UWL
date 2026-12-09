@@ -127,7 +127,7 @@ run_script "01_Install_Odf/03_postInstall.sh"   # polls until NooBaa is Ready
 # ── Phase 2: Operators ────────────────────────────────────────────────────────
 log "--- Phase 2: Install Operators ---"
 oc_create -Rf 02_Operators/
-wait_for_subscription coo-operator           openshift-operators             600
+wait_for_subscription coo-operator           openshift-cluster-observability-operator             600
 wait_for_subscription loki-operator          openshift-operators-redhat      600
 wait_for_subscription logging-operator       openshift-logging               600
 wait_for_subscription otel-operator          openshift-operators             600

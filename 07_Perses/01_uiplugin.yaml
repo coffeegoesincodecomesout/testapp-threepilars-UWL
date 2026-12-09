@@ -4,6 +4,8 @@ metadata:
   name: monitoring
 spec:
   monitoring:
+    clusterHealthAnalyzer:
+      enabled: true
     perses:
       enabled: true
   type: Monitoring
