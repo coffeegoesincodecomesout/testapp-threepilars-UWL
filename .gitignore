@@ -1,2 +1,3 @@
 *.log
 test
+00_AlignVersions.sh
