@@ -1,34 +1,28 @@
 # testapp-threepilars-UWL
-I use this to demonstrate collecting metrics, logs and traces in Openshift
-A testapp is deployed with always firing alerts for both metrics and logs. 
+I use this to demonstrate collecting metrics, logs and traces on Openshift - Using Openshift data foundation managed noobaa as the storage backend.
 
-Demo App: https://github.com/coffeegoesincodecomesout/testapp-ThreePilars
+User workload monitoring is used to store user metrics.
+The cluster logging and loki operators are used to collect and store logs.
+The Opentelemetry collector is used to collect traces.
+Tempo is used to store traces. 
+The cluster observability operator manages the UIPlugins and cluster health analyzer.
+Perses dashboards also provide custom dashboard views in the console. 
 
-1. Ensure the following operators are installed on your cluster:
-     Red Hat cluster observability operator, 
-     Red Hat Build of OpenTelemetry, 
-     Red Hat Openshift logging, 
-     Red Hat Loki operator, 
-     Red Hat Tempo operator
-     
-2. Ensure User workload Monitoring is enabled
+testapps are deployed in namespaces `ns1-uwl` and `ns2-uwl`
 
-3. Run logging commands
+The app in `ns1-uwl`: 
+ - https://github.com/coffeegoesincodecomesout/testapp-ThreePilars 
 
-```
-./Logging/01_commands.sh
-```
+The app in `ns2-uwl`: 
+ - https://github.com/coffeegoesincodecomesout/testapp-ThreePilars-Frontend 
+ - https://github.com/coffeegoesincodecomesout/testapp-ThreePilars-backend 
 
-4. Deploy the contents of this repo 
- - setting Access_key and access_key_id secret variables for loki in 02_loggingstack.yaml
+The app in `ns3`:
+ - https://github.com/CormacC30/py-flask-otel
+ - Auto-instrumentation injects environment variables to handle Prometheus metrics export via User-Workload-Monitoring.
 
-```
-oc apply -Rf . 
-```
-
-5. scale the testapp down and back up, inorder to deploy the OTEL sidecar
+Run the Deploy script:
 
 ```
-oc scale -n ns1-uwl --replicas=0 deployment/threepilar-uwl-example-app
-oc scale -n ns1-uwl --replicas=1 deployment/threepilar-uwl-example-app
+./00_Deploy.sh
 ```
