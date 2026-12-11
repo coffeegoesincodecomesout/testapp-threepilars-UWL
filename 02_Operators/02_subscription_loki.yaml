@@ -22,9 +22,9 @@ metadata:
   name: loki-operator
   namespace: openshift-operators-redhat
 spec:
-  channel: stable-6.2
+  channel: stable-6.5
   installPlanApproval: Automatic 
   name: loki-operator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: loki-operator.v6.2.12
+  startingCSV: loki-operator.v6.5.4
